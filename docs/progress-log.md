@@ -66,3 +66,31 @@
 - Files compressed as .json.gz (typical 2-3KB)
 - Project organized in ~/projects/cloud-ir-simulation/
 
+
+### Victim Environment Created
+
+**S3 Bucket:** customer-data-027929660855
+- 4 files with mock sensitive data
+- customers.csv (PII with SSN, credit cards)
+- patient-records.csv (HIPAA protected)
+- transactions.json (financial data)
+- api-keys.txt (third-party credentials)
+
+**IAM User:** dev-api-service
+- Access Key: AKIAQNAF4ZW32W7MHAVS
+- Overly permissive policies:
+  - s3:* on all resources
+  - iam:CreateUser, iam:AttachUserPolicy
+  - ec2:Describe* for reconnaissance
+
+**Vulnerabilities Documented:**
+- MITRE ATT&CK mapping complete
+- Remediation priorities defined
+- Real-world breach examples included
+
+**Next Session:**
+- Enable GuardDuty (when account activates)
+- Write attack simulation scripts
+- Execute controlled breach
+- Investigate findings
+
