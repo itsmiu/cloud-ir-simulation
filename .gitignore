@@ -20,3 +20,4 @@ venv/
 # Keep directory structure but ignore contents
 evidence/cloudtrail-logs/*
 !evidence/cloudtrail-logs/.gitkeep
+attack-simulation/compromised-credentials.txt

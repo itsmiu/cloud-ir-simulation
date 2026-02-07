@@ -1,0 +1,5 @@
+# Internal API Keys - DO NOT SHARE
+stripe_live_key=sk_live_51HxJ8KLkjsdhf8234kjhsdf
+sendgrid_api_key=SG.kj234h5kjh234kjh5234kjh234
+aws_backup_key=AKIAI234KJHSDF8234KJHSDF
+database_connection=postgresql://admin:P@ssw0rd123@db.internal.company.com:5432/production

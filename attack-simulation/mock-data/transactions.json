@@ -1,0 +1,31 @@
+{
+  "transactions": [
+    {
+      "transaction_id": "TXN-2026-001",
+      "customer_id": 1001,
+      "amount": 1250.75,
+      "account_number": "9876543210",
+      "routing_number": "021000021",
+      "timestamp": "2026-02-01T14:23:45Z",
+      "type": "wire_transfer"
+    },
+    {
+      "transaction_id": "TXN-2026-002",
+      "customer_id": 1003,
+      "amount": 3420.00,
+      "account_number": "8765432109",
+      "routing_number": "121000248",
+      "timestamp": "2026-02-02T09:15:22Z",
+      "type": "ach_debit"
+    },
+    {
+      "transaction_id": "TXN-2026-003",
+      "customer_id": 1007,
+      "amount": 825.50,
+      "account_number": "7654321098",
+      "routing_number": "011401533",
+      "timestamp": "2026-02-03T16:42:11Z",
+      "type": "wire_transfer"
+    }
+  ]
+}
