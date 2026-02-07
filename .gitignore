@@ -1,0 +1,22 @@
+# AWS Credentials
+*.csv
+*credentials*
+*access*key*
+
+# Sensitive Logs (we'll sanitize before committing)
+evidence/cloudtrail-logs/*.json
+*.json.gz
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# System
+.DS_Store
+*.swp
+*.log
+
+# Keep directory structure but ignore contents
+evidence/cloudtrail-logs/*
+!evidence/cloudtrail-logs/.gitkeep
