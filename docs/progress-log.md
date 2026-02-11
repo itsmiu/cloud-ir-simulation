@@ -94,3 +94,38 @@
 - Execute controlled breach
 - Investigate findings
 
+
+## Session 2: 2026-02-11
+
+### Attack Simulation Complete
+
+**Scripts Developed:**
+1. reconnaissance.py (10 API calls)
+   - Enumerated IAM users, roles, S3 buckets, EC2, VPCs
+   - Discovered customer-data bucket with sensitive files
+   
+2. privilege_escalation.py (4 API calls)
+   - Created backdoor user: backup-admin
+   - Attached AdministratorAccess policy
+   - Generated persistent access keys
+   
+3. data_exfiltration.py (5 API calls)
+   - Exfiltrated 4 files (2.52 KB)
+   - PII, healthcare, credentials, financial data
+   - Estimated 15 customer records exposed
+
+**Total CloudTrail Events:** 19 API calls logged
+
+**MITRE ATT&CK Mapping:**
+- T1580: Cloud Infrastructure Discovery
+- T1098.001: Additional Cloud Credentials  
+- T1530: Data from Cloud Storage Object
+- T1537: Transfer Data to Cloud Account
+
+**Next Session:**
+- Download and analyze CloudTrail logs
+- Build Python forensic tools
+- Reconstruct attack timeline
+- Write professional IR report
+- Polish GitHub repository
+
