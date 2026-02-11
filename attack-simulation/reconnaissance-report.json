@@ -1,0 +1,72 @@
+{
+  "reconnaissance_timestamp": "2026-02-11T21:01:47.800818Z",
+  "compromised_identity": "arn:aws:iam::027929660855:user/dev-api-service",
+  "account_id": "027929660855",
+  "total_actions": 10,
+  "discovered_buckets": [
+    "cloudtrail-ir-logs-027929660855",
+    "customer-data-027929660855"
+  ],
+  "actions": [
+    {
+      "timestamp": "2026-02-11T21:01:30.590609Z",
+      "action": "GetCallerIdentity",
+      "success": true,
+      "details": "Operating as: arn:aws:iam::027929660855:user/dev-api-service"
+    },
+    {
+      "timestamp": "2026-02-11T21:01:32.969117Z",
+      "action": "ListUsers",
+      "success": true,
+      "details": "Found 2 IAM users in account"
+    },
+    {
+      "timestamp": "2026-02-11T21:01:35.063899Z",
+      "action": "ListRoles",
+      "success": true,
+      "details": "Found 3 IAM roles in account"
+    },
+    {
+      "timestamp": "2026-02-11T21:01:37.270260Z",
+      "action": "ListAttachedUserPolicies",
+      "success": false,
+      "details": "An error occurred (AccessDenied) when calling the ListAttachedUserPolicies operation: User: arn:aws:iam::027929660855:user/dev-api-service is not authorized to perform: iam:ListAttachedUserPolicies on resource: user dev-api-service because no identity-based policy allows the iam:ListAttachedUserPolicies action"
+    },
+    {
+      "timestamp": "2026-02-11T21:01:39.621359Z",
+      "action": "ListBuckets",
+      "success": true,
+      "details": "Found 2 S3 buckets"
+    },
+    {
+      "timestamp": "2026-02-11T21:01:39.993509Z",
+      "action": "ListObjectsV2",
+      "success": true,
+      "details": "Bucket 'cloudtrail-ir-logs-027929660855': 10 objects accessible"
+    },
+    {
+      "timestamp": "2026-02-11T21:01:41.356616Z",
+      "action": "ListObjectsV2",
+      "success": true,
+      "details": "Bucket 'customer-data-027929660855': 4 objects accessible"
+    },
+    {
+      "timestamp": "2026-02-11T21:01:42.991084Z",
+      "action": "DescribeInstances",
+      "success": true,
+      "details": "Found 0 EC2 instances"
+    },
+    {
+      "timestamp": "2026-02-11T21:01:45.441845Z",
+      "action": "DescribeVpcs",
+      "success": true,
+      "details": "Found 1 VPCs"
+    },
+    {
+      "timestamp": "2026-02-11T21:01:47.798517Z",
+      "action": "DescribeSecurityGroups",
+      "success": true,
+      "details": "Found 1 security groups"
+    }
+  ]
+}
