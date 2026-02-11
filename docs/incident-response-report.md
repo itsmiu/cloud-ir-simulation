@@ -1,0 +1,414 @@
+# Incident Response Report
+
+
+> **SECURITY NOTE:** Access keys and IP addresses have been redacted in this public version. This is a training simulation - no real credentials or systems were compromised.
+
+**Incident ID:** IR-2026-02-001  
+**Severity:** CRITICAL  
+**Date Range:** February 7-11, 2026  
+**Analyst:** Imam Uddin Mohammed  
+**Organization:** Cloud IR Simulation Lab  
+
+---
+
+## Executive Summary
+
+On February 11, 2026, our security monitoring identified unauthorized access to AWS infrastructure using compromised IAM credentials. The attacker conducted reconnaissance, established persistence through a backdoor administrator account, and exfiltrated sensitive customer data including PII, healthcare records, and API credentials.
+
+**Impact:**
+- **Confidentiality:** HIGH - 4 files containing customer PII, healthcare data, and credentials exfiltrated
+- **Integrity:** MEDIUM - Backdoor IAM user created with administrative privileges
+- **Availability:** LOW - No service disruption detected
+
+**Estimated Records Exposed:** 15+ customer records  
+**Data Volume Stolen:** 2.52 KB (4 files)
+
+**Root Cause:** Overly permissive IAM policy granting service account ability to create users and attach administrative policies.
+
+---
+
+## Timeline of Events
+
+### Initial Compromise Setup (February 7, 2026)
+
+**04:01:20 UTC** - IAM user `dev-api-service` created
+- User: `ir-admin`
+- Source IP: `172.59.XXX.XXX`
+- Purpose: Development service account
+
+**04:02:04 UTC** - Vulnerable policy attached
+- Policy: `VulnerableDevPolicy`
+- Permissions: `iam:CreateUser`, `iam:AttachUserPolicy`, `s3:*`
+- **VULNERABILITY:** Excessive IAM privileges violating least-privilege principle
+
+**04:04:15 UTC** - Access keys generated
+- Access Key: `AKIAQNAF4ZW3****REDACTED****`
+- **HYPOTHESIS:** Credentials leaked via public code repository or insecure storage
+
+### Attack Execution (February 11, 2026)
+
+**Phase 1: Initial Access (21:01:33 UTC)**
+
+**21:01:33 UTC** - First unauthorized access detected
+- Event: `GetCallerIdentity`
+- User: `dev-api-service`
+- Source IP: `172.59.XXX.XXX`
+- **INDICATOR:** Attacker verifying stolen credentials work
+
+**Phase 2: Reconnaissance (21:01:35 - 21:01:50 UTC)**
+
+The attacker conducted systematic enumeration over 17 seconds:
+
+| Time (UTC) | Action | Target | MITRE ATT&CK |
+|------------|--------|--------|--------------|
+| 21:01:35 | ListUsers | IAM users | T1087.004 |
+| 21:01:37 | ListRoles | IAM roles | T1087.004 |
+| 21:01:39 | ListAttachedUserPolicies | Policy enumeration | T1069 |
+| 21:01:42 | ListBuckets | S3 storage | T1580 |
+| 21:01:45 | DescribeInstances | EC2 infrastructure | T1580 |
+| 21:01:48 | DescribeVpcs | Network topology | T1580 |
+| 21:01:50 | DescribeSecurityGroups | Security controls | T1580 |
+
+**Findings:** Attacker mapped complete AWS environment identifying:
+- 2 IAM users
+- 3 IAM roles
+- 2 S3 buckets (including `customer-data-027929660855` with sensitive data)
+- 0 EC2 instances
+- 1 VPC
+- Network security posture
+
+**Phase 3: Privilege Escalation (21:06:03 - 21:07:32 UTC)**
+
+**21:06:03 UTC** - First backdoor attempt (failed)
+- Event: `CreateUser`
+- Source: `dev-api-service` from `172.59.XXX.XXX`
+
+**21:07:27 UTC** - Backdoor user created successfully
+- Event: `CreateUser`
+- User Created: `backup-admin`
+- **CRITICAL FINDING:** Attacker established persistence mechanism
+
+**21:07:30 UTC** - Administrative privileges granted
+- Event: `AttachUserPolicy`
+- Policy: `arn:aws:iam::aws:policy/AdministratorAccess`
+- Target: `backup-admin`
+- **CRITICAL FINDING:** Attacker escalated to full administrative control
+
+**21:07:32 UTC** - Persistent credentials generated
+- Event: `CreateAccessKey`
+- User: `backup-admin` (via `dev-api-service`)
+- **IMPACT:** Attacker maintains access even if original credentials revoked
+
+**Phase 4: Data Exfiltration (21:11:59 - 21:12:03 UTC)**
+
+**Evidence Source:** Attack simulation logs and local file artifacts
+
+| Time (UTC) | File Exfiltrated | Size | Data Type |
+|------------|------------------|------|-----------|
+| 21:11:59 | api-keys.txt | 262 bytes | Third-party credentials |
+| 21:12:00 | customers.csv | 1,108 bytes | PII (SSN, credit cards) |
+| 21:12:02 | patient-records.csv | 432 bytes | HIPAA protected data |
+| 21:12:03 | transactions.json | 781 bytes | Financial records |
+
+**Total Exfiltrated:** 2,583 bytes (4 files)
+
+**SECURITY GAP IDENTIFIED:** S3 data events not logged in CloudTrail
+- CloudTrail only captures S3 management events (CreateBucket, ListBuckets)
+- S3 object access (GetObject, PutObject) not recorded
+- Exfiltration detected through attacker simulation logs, not CloudTrail
+- **RECOMMENDATION:** Enable S3 data event logging for sensitive buckets
+
+---
+
+## Indicators of Compromise (IOCs)
+
+### Compromised Accounts
+- **IAM User:** `dev-api-service` (original compromise)
+- **IAM User:** `backup-admin` (attacker-created backdoor)
+- **Access Key:** `AKIAQNAF4ZW3****REDACTED****` (compromised)
+- **Access Key:** `AKIAQNAF4ZW3****REDACTED****` (backdoor, generated by attacker)
+
+### Network Indicators
+- **Source IP:** `172.59.XXX.XXX` (attack origin)
+- **Source IP:** `172.59.XXX.XXX` (initial setup, legitimate)
+
+### Behavioral Indicators
+- Rapid sequential API calls (7 enumeration events in 17 seconds)
+- IAM user creation outside business hours
+- AdministratorAccess policy attachment to non-standard account
+- S3 bucket access from service account without typical pattern
+
+### File Integrity
+- **Exfiltrated:** `sensitive-data/api-keys.txt`
+- **Exfiltrated:** `sensitive-data/customers.csv`
+- **Exfiltrated:** `sensitive-data/patient-records.csv`
+- **Exfiltrated:** `sensitive-data/transactions.json`
+
+---
+
+## MITRE ATT&CK Mapping
+
+| Tactic | Technique | Description | Evidence |
+|--------|-----------|-------------|----------|
+| Initial Access | T1078.004 - Valid Cloud Accounts | Compromised AWS credentials | GetCallerIdentity from 172.59.XXX.XXX |
+| Discovery | T1087.004 - Cloud Account Discovery | Enumerated IAM users/roles | ListUsers, ListRoles events |
+| Discovery | T1580 - Cloud Infrastructure Discovery | Mapped AWS resources | ListBuckets, DescribeInstances events |
+| Privilege Escalation | T1098.001 - Additional Cloud Credentials | Created admin user | CreateUser, AttachUserPolicy events |
+| Persistence | T1098.001 - Additional Cloud Credentials | Generated backdoor keys | CreateAccessKey for backup-admin |
+| Collection | T1530 - Data from Cloud Storage | Accessed S3 objects | Exfiltration report evidence |
+| Exfiltration | T1537 - Transfer Data to Cloud Account | Downloaded sensitive files | Local file artifacts |
+
+---
+
+## Root Cause Analysis
+
+### Primary Vulnerability
+
+**Overly Permissive IAM Policy:** `VulnerableDevPolicy` attached to `dev-api-service`
+```json
+{
+  "Action": [
+    "s3:*",
+    "iam:CreateUser",
+    "iam:AttachUserPolicy",
+    "iam:CreateAccessKey"
+  ],
+  "Resource": "*"
+}
+```
+
+**Violations:**
+1. **Principle of Least Privilege:** Service account granted IAM write permissions
+2. **Wildcard Permissions:** `s3:*` allows access to ALL buckets
+3. **Privilege Escalation Path:** Ability to create users and attach ANY policy
+
+### Contributing Factors
+
+1. **No S3 Data Event Logging**
+   - CloudTrail configured for management events only
+   - Object-level access (GetObject) not recorded
+   - Delayed detection of data exfiltration
+
+2. **No S3 Access Logging**
+   - Bucket `customer-data-027929660855` had no access logs enabled
+   - Missing alternative data source for object access forensics
+
+3. **Lack of Data Encryption**
+   - Sensitive data stored unencrypted in S3
+   - No AWS KMS encryption keys
+   - No encryption at rest
+
+4. **No Automated Alerting**
+   - GuardDuty not enabled (pending account activation)
+   - No CloudWatch alarms for suspicious IAM activity
+   - No SNS notifications for critical events
+
+5. **Credential Management**
+   - Access keys likely exposed via insecure storage
+   - No key rotation policy
+   - Keys not scoped to specific IP ranges
+
+---
+
+## Impact Assessment
+
+### Data Breach Scope
+
+**Customer PII (customers.csv):**
+- 10 customer records
+- Data elements: Name, email, phone, SSN, credit card numbers, addresses
+- **Compliance Impact:** GDPR, PCI-DSS violations
+
+**Healthcare Data (patient-records.csv):**
+- 5 patient records
+- Data elements: Patient ID, diagnosis, medication, insurance ID
+- **Compliance Impact:** HIPAA violations
+
+**API Credentials (api-keys.txt):**
+- Stripe live API key
+- SendGrid API key
+- AWS backup key
+- Database connection string
+- **Risk:** Third-party service compromise, lateral movement
+
+**Financial Data (transactions.json):**
+- 3 transaction records
+- Data elements: Account numbers, routing numbers, wire transfer details
+- **Compliance Impact:** PCI-DSS, SOX violations
+
+### Business Impact
+
+- **Regulatory Fines:** Potential GDPR fines up to 4% of annual revenue
+- **Customer Notification:** Required under state breach notification laws
+- **Reputational Damage:** Loss of customer trust
+- **Remediation Costs:** Incident response, system hardening, monitoring
+- **Legal Exposure:** Class action lawsuits from affected customers
+
+---
+
+## Remediation Actions
+
+### Immediate (Day 0)
+
+**CRITICAL - Execute Immediately:**
+
+1. **Revoke Compromised Credentials**
+```bash
+   # Delete compromised access keys
+   aws iam delete-access-key --user-name dev-api-service --access-key-id AKIAQNAF4ZW3****REDACTED****
+   aws iam delete-access-key --user-name backup-admin --access-key-id AKIAQNAF4ZW3****REDACTED****
+```
+
+2. **Delete Backdoor User**
+```bash
+   # Remove backdoor account
+   aws iam detach-user-policy --user-name backup-admin --policy-arn arn:aws:iam::aws:policy/AdministratorAccess
+   aws iam delete-user --user-name backup-admin
+```
+
+3. **Restrict dev-api-service Permissions**
+```bash
+   # Detach vulnerable policy
+   aws iam detach-user-policy --user-name dev-api-service --policy-arn arn:aws:iam::027929660855:policy/VulnerableDevPolicy
+   
+   # Attach least-privilege policy
+   aws iam attach-user-policy --user-name dev-api-service --policy-arn arn:aws:iam::027929660855:policy/S3ReadOnlySpecificBucket
+```
+
+4. **Enable S3 Bucket Encryption**
+```bash
+   # Encrypt customer data bucket
+   aws s3api put-bucket-encryption --bucket customer-data-027929660855 \
+     --server-side-encryption-configuration \
+     '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"}}]}'
+```
+
+5. **Block Public Access to S3 Bucket**
+```bash
+   aws s3api put-public-access-block --bucket customer-data-027929660855 \
+     --public-access-block-configuration \
+     "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+```
+
+### Short-Term (Week 1)
+
+1. **Enable GuardDuty**
+   - Automated threat detection
+   - ML-based anomaly detection
+   - 30-day free trial available
+
+2. **Configure CloudWatch Alarms**
+   - Alert on `CreateUser`, `AttachUserPolicy` events
+   - Monitor for unusual API call patterns
+   - SNS notifications to security team
+
+3. **Enable S3 Data Event Logging**
+   - Log GetObject/PutObject for sensitive buckets
+   - Configure CloudTrail data events
+   - Estimated cost: $0.10 per 100,000 events
+
+4. **Rotate All Access Keys**
+   - Generate new keys for all IAM users
+   - Update applications with new credentials
+   - Delete old keys after verification
+
+5. **Enable S3 Access Logging**
+```bash
+   aws s3api put-bucket-logging --bucket customer-data-027929660855 \
+     --bucket-logging-status '{
+       "LoggingEnabled": {
+         "TargetBucket": "access-logs-027929660855",
+         "TargetPrefix": "customer-data-logs/"
+       }
+     }'
+```
+
+### Long-Term (Month 1)
+
+1. **Implement AWS Config Rules**
+   - Enforce encryption on S3 buckets
+   - Detect overly permissive IAM policies
+   - Automated compliance monitoring
+
+2. **Deploy AWS Security Hub**
+   - Centralized security findings
+   - Compliance framework mapping (CIS, PCI-DSS)
+   - Automated remediation workflows
+
+3. **Conduct IAM Policy Audit**
+   - Review all IAM policies for least privilege
+   - Remove wildcard permissions (`*`)
+   - Implement permission boundaries
+
+4. **Security Awareness Training**
+   - Educate developers on secure credential management
+   - GitHub secret scanning awareness
+   - Incident response procedures
+
+5. **Incident Response Plan Update**
+   - Document lessons learned
+   - Update runbooks with specific AWS procedures
+   - Conduct tabletop exercises
+
+---
+
+## Lessons Learned
+
+### What Went Well
+
+- CloudTrail successfully captured IAM and S3 management events
+- Manual forensic analysis identified complete attack chain
+- Vulnerable infrastructure was intentionally designed for training
+
+### What Could Be Improved
+
+- S3 data events not enabled, hampering exfiltration detection
+- No automated alerting resulted in delayed detection (simulated)
+- Overly permissive IAM policies created privilege escalation path
+- Lack of encryption exposed data in plaintext
+
+### Recommendations for Detection Improvement
+
+1. Enable GuardDuty for automated threat detection
+2. Configure CloudWatch Events for critical IAM actions
+3. Implement SIEM integration for correlation analysis
+4. Enable S3 data events for buckets containing sensitive data
+5. Deploy AWS Organizations SCPs to prevent policy violations
+
+---
+
+## Compliance Reporting
+
+### Regulatory Notifications Required
+
+- **GDPR (EU customers):** Notify supervisory authority within 72 hours
+- **CCPA (California residents):** Notice to California AG if >500 residents affected
+- **HIPAA:** Notify HHS within 60 days, affected individuals without unreasonable delay
+- **PCI-DSS:** Notify payment brands and acquiring bank
+
+### Documentation Provided
+
+- CloudTrail logs (12,444 events analyzed)
+- Forensic analysis report with IOC extraction
+- MITRE ATT&CK technique mapping
+- Remediation evidence and verification
+
+---
+
+## Conclusion
+
+This incident demonstrates a successful multi-stage cloud attack exploiting overly permissive IAM policies. The attacker leveraged compromised service account credentials to establish persistence, escalate privileges, and exfiltrate sensitive data.
+
+**Key Takeaway:** Even small misconfigurations in IAM policies can lead to complete account compromise. The ability to create users and attach policies is effectively equivalent to full administrative access.
+
+**Immediate Priority:** Implement least-privilege IAM policies and enable comprehensive logging (CloudTrail data events, GuardDuty, S3 access logs) to detect future incidents before data exfiltration occurs.
+
+---
+
+**Report Classification:** CONFIDENTIAL - Internal Use Only  
+**Distribution:** Security Team, Engineering Leadership, Compliance  
+**Next Review Date:** 30 days post-incident  
+
+---
+
+*This report was generated as part of a cloud security incident response training simulation.*

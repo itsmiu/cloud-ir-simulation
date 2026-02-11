@@ -1,0 +1,1625 @@
+{
+  "investigation_timestamp": "2026-02-11T16:46:14.752258",
+  "total_events_analyzed": 12444,
+  "suspicious_events_found": 37,
+  "note": "Access keys redacted for public portfolio version",
+  "indicators_of_compromise": {
+    "compromised_users": [
+      "ir-admin",
+      "dev-api-service"
+    ],
+    "source_ips": [
+      "172.59.XXX.XXX",
+      "172.59.XXX.XXX"
+    ],
+    "access_keys": [
+      "AKIAQNAF4ZW3UTYN****REDACTED****",
+      "AKIAQNAF4ZW32W7M****REDACTED****"
+    ],
+    "created_users": [
+      "dev-api-service",
+      "backup-admin"
+    ],
+    "accessed_buckets": [],
+    "stolen_files": []
+  },
+  "suspicious_events": [
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:01:35Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/e,Z,D,b cfg/retry-mode#legacy Botocore/1.42.47",
+      "requestParameters": null,
+      "responseElements": null,
+      "requestID": "ef749bac-f72e-4b77-8f3c-dad05f51f61f",
+      "eventID": "628643d7-94da-4be5-a350-5aa06891ae41",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: ListUsers"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-11T20:51:55Z",
+      "eventSource": "guardduty.amazonaws.com",
+      "eventName": "CreateDetector",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/E,Z,b,n cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#guardduty.create-detector",
+      "errorCode": "SubscriptionRequiredException",
+      "requestParameters": {
+        "enable": true,
+        "clientToken": "f6e16cfb-f773-46c3-8bec-1c1680cced91"
+      },
+      "responseElements": {
+        "message": "The AWS Access Key Id needs a subscription for the service"
+      },
+      "requestID": "0baa51e2-7c06-4618-a621-3e62d9ec2795",
+      "eventID": "4f0f4a8d-1085-4038-8d6c-7eed6b13b79a",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:06:03Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateUser",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/Z,D,e,b cfg/retry-mode#legacy Botocore/1.42.47",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:iam::027929660855:user/dev-api-service is not authorized to perform: iam:TagUser on resource: arn:aws:iam::027929660855:user/backup-admin because no identity-based policy allows the iam:TagUser action",
+      "requestParameters": null,
+      "responseElements": null,
+      "requestID": "bdf6e12e-3597-4ce1-8afc-10f2b0d672f4",
+      "eventID": "1d66a5ce-5d3e-4b09-bf3d-bf3872fb763f",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: CreateUser",
+          "CRITICAL: CreateUser"
+        ],
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:07:27Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateUser",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/b,e,D,Z cfg/retry-mode#legacy Botocore/1.42.47",
+      "requestParameters": {
+        "userName": "backup-admin"
+      },
+      "responseElements": {
+        "user": {
+          "path": "/",
+          "userName": "backup-admin",
+          "userId": "AIDAQNAF4ZW333DNJ5E37",
+          "arn": "arn:aws:iam::027929660855:user/backup-admin",
+          "createDate": "Feb 11, 2026, 9:07:27\u202fPM"
+        }
+      },
+      "requestID": "716ed5cd-aeea-4c7f-8be8-6e6c2a7a2928",
+      "eventID": "f3847e06-5664-42c7-8cc2-ca7afc7a9149",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: CreateUser",
+          "CRITICAL: CreateUser"
+        ],
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:07:32Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/b,e,D,Z cfg/retry-mode#legacy Botocore/1.42.47",
+      "requestParameters": {
+        "userName": "backup-admin"
+      },
+      "responseElements": {
+        "accessKey": {
+          "userName": "backup-admin",
+          "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+          "status": "Active",
+          "createDate": "Feb 11, 2026, 9:07:32\u202fPM"
+        }
+      },
+      "requestID": "e7aa10a7-9a8f-4dc2-9129-78ec3c0d27ac",
+      "eventID": "126e51e7-0a0b-47b1-8d36-870ef10c4bba",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: CreateAccessKey",
+          "CRITICAL: CreateAccessKey"
+        ],
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:07:30Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/b,e,D,Z cfg/retry-mode#legacy Botocore/1.42.47",
+      "requestParameters": {
+        "userName": "backup-admin",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      },
+      "responseElements": null,
+      "requestID": "ad5b89fc-93f9-4e9a-8763-bf832287f988",
+      "eventID": "fc648008-dfe1-4350-920a-d9c775d815bb",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: AttachUserPolicy",
+          "CRITICAL: AttachUserPolicy"
+        ],
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:01:33Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "GetCallerIdentity",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/e,Z,D,b cfg/retry-mode#legacy Botocore/1.42.47",
+      "requestParameters": null,
+      "responseElements": null,
+      "additionalEventData": {
+        "ExtendedRequestId": "MTp1cy1lYXN0LTE6UzoxNzcwODQzNjkzMjE1OlI6YXlISjV5NEk=",
+        "RequestDetails": {
+          "endpointType": "regional",
+          "awsServingRegion": "us-east-1"
+        }
+      },
+      "requestID": "a1252493-5016-440d-af6b-9231e20fe893",
+      "eventID": "c9f04a45-cdb1-48e8-abcb-f269df3b95ac",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "sts.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: GetCallerIdentity"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:01:37Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/e,Z,D,b cfg/retry-mode#legacy Botocore/1.42.47",
+      "requestParameters": null,
+      "responseElements": null,
+      "requestID": "a4ada952-239c-4fa9-9ef3-c6edaf7015cc",
+      "eventID": "4aac118b-8151-4a12-8ed6-1583cc3c930f",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: ListRoles"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:01:39Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListAttachedUserPolicies",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/e,Z,D,b cfg/retry-mode#legacy Botocore/1.42.47",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:iam::027929660855:user/dev-api-service is not authorized to perform: iam:ListAttachedUserPolicies on resource: user dev-api-service because no identity-based policy allows the iam:ListAttachedUserPolicies action",
+      "requestParameters": null,
+      "responseElements": null,
+      "requestID": "d2560605-4ac1-4565-a0a5-efa3ca55901c",
+      "eventID": "73ba053c-3214-4a2d-a020-00814e104afd",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:01:45Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/e,Z,D,b cfg/retry-mode#legacy Botocore/1.42.47",
+      "requestParameters": {
+        "instancesSet": {},
+        "filterSet": {}
+      },
+      "responseElements": null,
+      "requestID": "7d915d03-6069-4ed9-9949-4b17ea7a482c",
+      "eventID": "0643650c-1fac-41db-9fb7-7bf92cd623c9",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: DescribeInstances"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:01:42Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "[Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/e,Z,D,b cfg/retry-mode#legacy Botocore/1.42.47]",
+      "requestParameters": {
+        "Host": "s3.amazonaws.com"
+      },
+      "responseElements": null,
+      "additionalEventData": {
+        "SignatureVersion": "SigV4",
+        "CipherSuite": "TLS_CHACHA20_POLY1305_SHA256",
+        "bytesTransferredIn": 0,
+        "AuthenticationMethod": "AuthHeader",
+        "x-amz-id-2": "wJPFxbNx3OdOF43l4RtfZm1iSJU3jQVCzbdIpEz2GNgpo0jJ1VCC6SOtWiTdcYSV7XeqpzZu4X0=",
+        "bytesTransferredOut": 595
+      },
+      "requestID": "72M685MRST8FRGSH",
+      "eventID": "9db65342-5520-4f0c-8cf7-cca705db5676",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_CHACHA20_POLY1305_SHA256",
+        "clientProvidedHostHeader": "s3.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: ListBuckets"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:01:50Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeSecurityGroups",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/e,Z,D,b cfg/retry-mode#legacy Botocore/1.42.47",
+      "requestParameters": {
+        "securityGroupSet": {},
+        "securityGroupIdSet": {},
+        "filterSet": {}
+      },
+      "responseElements": null,
+      "requestID": "db3e47a1-d4d6-4319-a4c4-25b45c845a2e",
+      "eventID": "6cf83d9c-469e-48b2-9d0b-9d37c93c96c5",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: DescribeSecurityGroups"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW3Y74XA5E2G",
+        "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "dev-api-service"
+      },
+      "eventTime": "2026-02-11T21:01:48Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVpcs",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "Boto3/1.42.47 md/Botocore#1.42.47 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/e,Z,D,b cfg/retry-mode#legacy Botocore/1.42.47",
+      "requestParameters": {
+        "vpcSet": {},
+        "filterSet": {}
+      },
+      "responseElements": null,
+      "requestID": "65ddefdc-01ac-4823-a0e8-7dd5646119b6",
+      "eventID": "5e0a9c8a-2108-4d29-b191-7b0aef975215",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "Suspicious action: DescribeVpcs"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T04:04:15Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/b,Z,E,n cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#iam.create-access-key",
+      "requestParameters": {
+        "userName": "dev-api-service"
+      },
+      "responseElements": {
+        "accessKey": {
+          "userName": "dev-api-service",
+          "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+          "status": "Active",
+          "createDate": "Feb 7, 2026, 4:04:15\u202fAM"
+        }
+      },
+      "requestID": "20888601-8d5c-49d7-b395-78dbe8e8b472",
+      "eventID": "6ad826cb-449b-40b2-abc5-ecb57f0c059e",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "CRITICAL: CreateAccessKey"
+        ],
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T04:12:39Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "[aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/n,E,Z,C,b cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#s3.ls]",
+      "requestParameters": {
+        "Host": "s3.us-east-1.amazonaws.com"
+      },
+      "responseElements": null,
+      "additionalEventData": {
+        "SignatureVersion": "SigV4",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "bytesTransferredIn": 0,
+        "AuthenticationMethod": "AuthHeader",
+        "x-amz-id-2": "ZrC1PInUBaWKHOOmeilU0qpb3f6uWwsH785Zfmu4uBaYlHbe5FqzjoIB/KfVypws524VKb+BL9YYEas8fCKmZX+TDc7dNMIt3HkkypBihbg=",
+        "bytesTransferredOut": 595
+      },
+      "requestID": "DZF6A2TM1EWAJNWM",
+      "eventID": "2cc45920-4cbf-4cf9-8ee5-12b1c047bbd2",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "s3.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T03:43:55Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "GetCallerIdentity",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/E,n,b,Z cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#sts.get-caller-identity",
+      "requestParameters": null,
+      "responseElements": null,
+      "additionalEventData": {
+        "ExtendedRequestId": "MTp1cy1lYXN0LTE6UzoxNzcwNDM1ODM1OTQ0OlI6a242eVNodTY=",
+        "RequestDetails": {
+          "endpointType": "regional",
+          "awsServingRegion": "us-east-1"
+        }
+      },
+      "requestID": "9b5c22c8-4438-401a-9748-01d868da62a0",
+      "eventID": "7b1d8eea-6be1-468f-94e3-6dc13eed1219",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "sts.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T03:43:58Z",
+      "eventSource": "guardduty.amazonaws.com",
+      "eventName": "CreateDetector",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/b,E,Z,n cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#guardduty.create-detector",
+      "errorCode": "SubscriptionRequiredException",
+      "requestParameters": {
+        "findingPublishingFrequency": "FIFTEEN_MINUTES",
+        "enable": true,
+        "clientToken": "8da608ed-0b4d-423d-a5cb-921fdfedfd3c"
+      },
+      "responseElements": {
+        "message": "The AWS Access Key Id needs a subscription for the service"
+      },
+      "requestID": "84cba169-30ca-4761-bebf-733f5e0700b2",
+      "eventID": "50699c8a-aee1-43d3-b9da-d2ef58cb6805",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T03:44:00Z",
+      "eventSource": "guardduty.amazonaws.com",
+      "eventName": "ListDetectors",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/n,b,C,E,Z cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#guardduty.list-detectors",
+      "errorCode": "SubscriptionRequiredException",
+      "requestParameters": null,
+      "responseElements": null,
+      "requestID": "e1c74376-54b0-4b20-839a-b3b4f027344e",
+      "eventID": "30b34680-e261-42d9-98e7-a880abbf7ff4",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T03:59:25Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "CreateBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "[aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/E,Z,n,b cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#s3api.create-bucket]",
+      "requestParameters": {
+        "bucketName": "customer-data-027929660855",
+        "Host": "customer-data-027929660855.s3.us-east-1.amazonaws.com"
+      },
+      "responseElements": null,
+      "additionalEventData": {
+        "SignatureVersion": "SigV4",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "bytesTransferredIn": 0,
+        "AuthenticationMethod": "AuthHeader",
+        "x-amz-id-2": "7f615y0RfvyGGf44lARE75dG+aBO9RElUw9WjJOm0X2iW77e7FLIMdHN87Tx9Kj9rf51J0rUXUAlDH3qoZIfJptswtwssNcGi8ePlsfy2os=",
+        "bytesTransferredOut": 0
+      },
+      "requestID": "YJ6A690TYNWR5MB9",
+      "eventID": "cfbb6276-b237-458b-939e-f69dd6dffc7e",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "customer-data-027929660855.s3.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T03:59:28Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketVersioning",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "[aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/b,E,Z,n,W cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#s3api.put-bucket-versioning]",
+      "requestParameters": {
+        "bucketName": "customer-data-027929660855",
+        "Host": "customer-data-027929660855.s3.us-east-1.amazonaws.com",
+        "versioning": "",
+        "VersioningConfiguration": {
+          "Status": "Enabled",
+          "xmlns": "http://s3.amazonaws.com/doc/2006-03-01/"
+        }
+      },
+      "responseElements": null,
+      "additionalEventData": {
+        "SignatureVersion": "SigV4",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "bytesTransferredIn": 123,
+        "AuthenticationMethod": "AuthHeader",
+        "x-amz-id-2": "GBONVw0Uqd47MZIbKoudQQCRxYLSCHf8JMkWp8gDIU4Rx6qOmtgJpC4UObbb2BiZ0sd0T377pHM=",
+        "bytesTransferredOut": 0
+      },
+      "requestID": "SQT7HVA1CZ9RCZEX",
+      "eventID": "434d31e8-53a6-4bbb-8472-54391d5ec659",
+      "readOnly": false,
+      "resources": [
+        {
+          "accountId": "027929660855",
+          "type": "AWS::S3::Bucket",
+          "ARN": "arn:aws:s3:::customer-data-027929660855"
+        }
+      ],
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "customer-data-027929660855.s3.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T03:59:30Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "[aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/n,C,Z,b,E cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#s3.ls]",
+      "requestParameters": {
+        "Host": "s3.us-east-1.amazonaws.com"
+      },
+      "responseElements": null,
+      "additionalEventData": {
+        "SignatureVersion": "SigV4",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "bytesTransferredIn": 0,
+        "AuthenticationMethod": "AuthHeader",
+        "x-amz-id-2": "RodeFKvWYRGz36xg9DeXF/HzvfyrA2GrQohBTAhng1qfqaSTt12gY5CPMeElFwK4jj6lUHf+6OI=",
+        "bytesTransferredOut": 595
+      },
+      "requestID": "0AXRZ3GP64MP4T1M",
+      "eventID": "50893634-80c9-4115-a592-8ec18a0de75e",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "s3.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T04:01:20Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateUser",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/E,n,b,Z cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#iam.create-user",
+      "requestParameters": {
+        "userName": "dev-api-service",
+        "tags": [
+          {
+            "key": "Purpose",
+            "value": "IRSimulation"
+          },
+          {
+            "key": "Environment",
+            "value": "Vulnerable"
+          }
+        ]
+      },
+      "responseElements": {
+        "user": {
+          "path": "/",
+          "userName": "dev-api-service",
+          "userId": "AIDAQNAF4ZW3Y74XA5E2G",
+          "arn": "arn:aws:iam::027929660855:user/dev-api-service",
+          "createDate": "Feb 7, 2026, 4:01:20\u202fAM",
+          "tags": [
+            {
+              "key": "Purpose",
+              "value": "IRSimulation"
+            },
+            {
+              "key": "Environment",
+              "value": "Vulnerable"
+            }
+          ]
+        }
+      },
+      "requestID": "9334485a-f8ec-48e8-98ed-442b8b5186f3",
+      "eventID": "2c5946a3-f9ad-4c45-b7e9-ec167d60b12a",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "CRITICAL: CreateUser"
+        ],
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T04:01:23Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/b,E,Z,n cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#iam.get-user",
+      "requestParameters": {
+        "userName": "dev-api-service"
+      },
+      "responseElements": null,
+      "requestID": "1de4a6db-fa4b-4ad9-9979-895223f85ac2",
+      "eventID": "c056ec52-0ccc-4e38-bc74-6643f279b6a5",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T04:02:01Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreatePolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/E,Z,n,b cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#iam.create-policy",
+      "requestParameters": {
+        "policyName": "VulnerableDevPolicy",
+        "policyDocument": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"TooMuchS3Access\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"s3:*\"\n      ],\n      \"Resource\": \"*\"\n    },\n    {\n      \"Sid\": \"DangerousIAMAccess\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"iam:CreateUser\",\n        \"iam:CreateAccessKey\",\n        \"iam:AttachUserPolicy\",\n        \"iam:PutUserPolicy\",\n        \"iam:ListUsers\",\n        \"iam:ListRoles\",\n        \"iam:GetUser\"\n      ],\n      \"Resource\": \"*\"\n    },\n    {\n      \"Sid\": \"EC2Reconnaissance\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"ec2:Describe*\"\n      ],\n      \"Resource\": \"*\"\n    }\n  ]\n}\n",
+        "description": "Overly permissive policy for IR simulation"
+      },
+      "responseElements": {
+        "policy": {
+          "policyName": "VulnerableDevPolicy",
+          "policyId": "ANPAQNAF4ZW36YADFDO2X",
+          "arn": "arn:aws:iam::027929660855:policy/VulnerableDevPolicy",
+          "path": "/",
+          "defaultVersionId": "v1",
+          "attachmentCount": 0,
+          "permissionsBoundaryUsageCount": 0,
+          "isAttachable": true,
+          "createDate": "Feb 7, 2026, 4:02:01\u202fAM",
+          "updateDate": "Feb 7, 2026, 4:02:01\u202fAM"
+        }
+      },
+      "requestID": "b5d479d5-f191-4bcc-82a1-4709798731e1",
+      "eventID": "5a08f554-2466-4f1b-8624-7873758e79be",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T04:02:04Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/E,b,n,Z cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#iam.attach-user-policy",
+      "requestParameters": {
+        "userName": "dev-api-service",
+        "policyArn": "arn:aws:iam::027929660855:policy/VulnerableDevPolicy"
+      },
+      "responseElements": null,
+      "requestID": "0e6b4b0e-671e-43c1-850f-77b182e94b8c",
+      "eventID": "ab79679e-09d8-440b-af1f-40f60277513f",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern",
+          "CRITICAL: AttachUserPolicy"
+        ],
+        "severity": "CRITICAL"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:28:51Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/E,n,C,b,Z cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#iam.list-users",
+      "requestParameters": null,
+      "responseElements": null,
+      "requestID": "eb416932-7b09-49d7-8fc8-ed62e0e146a5",
+      "eventID": "b069214b-d9cf-45d8-9de9-5b47e080efe6",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:28:52Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/C,n,Z,b,E cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#iam.list-roles",
+      "requestParameters": null,
+      "responseElements": null,
+      "requestID": "a7c9e4c4-450c-4245-beeb-c9334c0e931c",
+      "eventID": "41e72982-a03e-4b3c-96f9-7a06b9839eea",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "iam.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:29:36Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "[aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/C,b,Z,E,n cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#s3.ls]",
+      "requestParameters": {
+        "Host": "s3.us-east-1.amazonaws.com"
+      },
+      "responseElements": null,
+      "additionalEventData": {
+        "SignatureVersion": "SigV4",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "bytesTransferredIn": 0,
+        "AuthenticationMethod": "AuthHeader",
+        "x-amz-id-2": "kCYo5SfBHcTKuGFr6OZy5m/aYdGMSjKs6SbYKYiVqGGMy7894EZM+4tktuelUsgZ6NQWlyWi/Ns=",
+        "bytesTransferredOut": 424
+      },
+      "requestID": "9JET2BJ56YR5XNH6",
+      "eventID": "311586ea-8c44-4822-a1d8-8a807330a9e1",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "s3.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:29:38Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "[aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/E,Z,b,C,n cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#s3api.list-buckets]",
+      "requestParameters": {
+        "Host": "s3.us-east-1.amazonaws.com"
+      },
+      "responseElements": null,
+      "additionalEventData": {
+        "SignatureVersion": "SigV4",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "bytesTransferredIn": 0,
+        "AuthenticationMethod": "AuthHeader",
+        "x-amz-id-2": "6gk/d5r/kF3ty1OnoDMhmsmBgk9vjLMWX4chZllGbP3zlXik00QE/h/XyNcGGQvR4pvYJcscRTs=",
+        "bytesTransferredOut": 424
+      },
+      "requestID": "BEYBC8656PA1P4HV",
+      "eventID": "5f560fd7-f4e7-4cd1-b7f9-71171abbab27",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "s3.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:29:43Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVpcs",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/E,b,n,Z,C cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#ec2.describe-vpcs",
+      "requestParameters": {
+        "vpcSet": {},
+        "filterSet": {}
+      },
+      "responseElements": null,
+      "requestID": "10727105-adee-49cb-84ba-759ea7b1e442",
+      "eventID": "681fc083-3f4a-4558-bed5-53ad09bc08ee",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:29:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/E,Z,n,b,C cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#ec2.describe-instances",
+      "requestParameters": {
+        "instancesSet": {},
+        "filterSet": {}
+      },
+      "responseElements": null,
+      "requestID": "55d1e521-1d43-4fb0-8280-fef7d2edd06c",
+      "eventID": "eec4c32c-8216-4859-92ce-73fb43f2edbe",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:29:45Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DescribeTrails",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/Z,n,E,b cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#cloudtrail.describe-trails",
+      "requestParameters": null,
+      "responseElements": null,
+      "requestID": "bb74a51d-287c-4938-b2d0-ca592c11d254",
+      "eventID": "d62b5082-f8f1-4f1a-bcaa-11349baa0d8e",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "cloudtrail.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:36:46Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "GetTrailStatus",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/n,b,Z,E cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#cloudtrail.get-trail-status",
+      "requestParameters": {
+        "name": "ir-simulation-trail"
+      },
+      "responseElements": null,
+      "requestID": "ad5620a2-722f-4ed4-8f50-0c811bc6bdd8",
+      "eventID": "3d912edb-bf23-41c7-affa-5f70cb256a6e",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "cloudtrail.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:38:49Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "GetTrailStatus",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/n,Z,b,E cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#cloudtrail.get-trail-status",
+      "requestParameters": {
+        "name": "ir-simulation-trail"
+      },
+      "responseElements": null,
+      "requestID": "d2954443-d7af-4865-a1fc-8eff0b364065",
+      "eventID": "22c40a5c-cdbf-4c99-8767-c1ff3eea8b91",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "cloudtrail.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:30:36Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "GetTrailStatus",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/Z,n,b,E cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#cloudtrail.get-trail-status",
+      "requestParameters": {
+        "name": "ir-simulation-trail"
+      },
+      "responseElements": null,
+      "requestID": "2a916513-c4b5-4365-9ab6-06fe3ea84041",
+      "eventID": "a03f964b-dbb3-4071-9c7a-f2658c609221",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "cloudtrail.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:32:39Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "GetTrailStatus",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/Z,E,b,n cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#cloudtrail.get-trail-status",
+      "requestParameters": {
+        "name": "ir-simulation-trail"
+      },
+      "responseElements": null,
+      "requestID": "c448ca3d-d584-49df-a530-1b602cd81d07",
+      "eventID": "2192cc18-01fd-4390-a86d-69daa260ddae",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "cloudtrail.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    },
+    {
+      "eventVersion": "1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAQNAF4ZW36KIZR7LZU",
+        "arn": "arn:aws:iam::027929660855:user/ir-admin",
+        "accountId": "027929660855",
+        "accessKeyId": "AKIAQNAF4ZW3****REDACTED****",
+        "userName": "ir-admin"
+      },
+      "eventTime": "2026-02-07T02:34:43Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "GetTrailStatus",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "172.59.XXX.XXX",
+      "userAgent": "aws-cli/2.33.17 md/awscrt#0.31.1 ua/2.1 os/linux#6.18.5+kali-amd64 md/arch#x86_64 lang/python#3.13.11 md/pyimpl#CPython m/b,E,Z,n cfg/retry-mode#standard md/installer#exe md/distrib#kali.2025 md/prompt#off md/command#cloudtrail.get-trail-status",
+      "requestParameters": {
+        "name": "ir-simulation-trail"
+      },
+      "responseElements": null,
+      "requestID": "326427fb-e1bc-4bc3-8a21-1634eb889bc9",
+      "eventID": "f39599c0-9e85-4cf0-9c3a-1d2cc1ce594c",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "027929660855",
+      "eventCategory": "Management",
+      "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "cloudtrail.us-east-1.amazonaws.com"
+      },
+      "_analysis": {
+        "reasons": [
+          "Suspicious access key pattern"
+        ],
+        "severity": "HIGH"
+      }
+    }
+  ]
+}
