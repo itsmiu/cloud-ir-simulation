@@ -1,23 +1,34 @@
-# AWS Credentials
-*.csv
-*credentials*
-*access*key*
+# AWS Credentials - NEVER commit real credentials
+attack-simulation/compromised-credentials.txt
+attack-simulation/backdoor-credentials.json
 
-# Sensitive Logs (we'll sanitize before committing)
+# Exfiltrated data (stolen copies) - redundant, exclude
+attack-simulation/exfiltrated-data/
+
+# CloudTrail logs (sanitize before committing)
 evidence/cloudtrail-logs/*.json
 *.json.gz
+evidence/cloudtrail-logs/*
+!evidence/cloudtrail-logs/.gitkeep
 
 # Python
 __pycache__/
 *.pyc
 venv/
+ENV/
 
 # System
 .DS_Store
 *.swp
 *.log
 
-# Keep directory structure but ignore contents
-evidence/cloudtrail-logs/*
-!evidence/cloudtrail-logs/.gitkeep
-attack-simulation/compromised-credentials.txt
+# Security - prevent accidental credential leaks in general
+# But we'll explicitly allow mock data below
+*secret*access*key*
+AKIA*
+
+# Explicitly ALLOW mock data (it's fake and necessary)
+!attack-simulation/mock-data/customers.csv
+!attack-simulation/mock-data/patient-records.csv
+!attack-simulation/mock-data/transactions.json
+!attack-simulation/mock-data/api-keys.txt

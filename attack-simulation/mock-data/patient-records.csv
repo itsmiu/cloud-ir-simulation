@@ -1,0 +1,6 @@
+patient_id,first_name,last_name,dob,diagnosis,medication,insurance_id
+PT-001,John,Smith,1985-03-15,Type 2 Diabetes,Metformin 500mg,INS-442156
+PT-002,Mary,Johnson,1972-08-22,Hypertension,Lisinopril 10mg,INS-893421
+PT-003,Robert,Williams,1990-11-30,Asthma,Albuterol Inhaler,INS-667834
+PT-004,Patricia,Brown,1968-05-17,Depression,Sertraline 50mg,INS-223945
+PT-005,Michael,Jones,1982-12-08,High Cholesterol,Atorvastatin 20mg,INS-778234

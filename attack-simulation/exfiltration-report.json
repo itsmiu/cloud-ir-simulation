@@ -1,0 +1,69 @@
+{
+  "exfiltration_timestamp": "2026-02-11T21:12:04.448022+00:00",
+  "total_files_stolen": 4,
+  "total_bytes_stolen": 2583,
+  "total_kb_stolen": 2.52,
+  "target_buckets": [
+    "cloudtrail-ir-logs-027929660855",
+    "customer-data-027929660855"
+  ],
+  "exfiltrated_files": [
+    {
+      "bucket": "customer-data-027929660855",
+      "key": "sensitive-data/api-keys.txt",
+      "size": 262,
+      "local_path": "attack-simulation/exfiltrated-data/customer-data-027929660855/api-keys.txt"
+    },
+    {
+      "bucket": "customer-data-027929660855",
+      "key": "sensitive-data/customers.csv",
+      "size": 1108,
+      "local_path": "attack-simulation/exfiltrated-data/customer-data-027929660855/customers.csv"
+    },
+    {
+      "bucket": "customer-data-027929660855",
+      "key": "sensitive-data/patient-records.csv",
+      "size": 432,
+      "local_path": "attack-simulation/exfiltrated-data/customer-data-027929660855/patient-records.csv"
+    },
+    {
+      "bucket": "customer-data-027929660855",
+      "key": "sensitive-data/transactions.json",
+      "size": 781,
+      "local_path": "attack-simulation/exfiltrated-data/customer-data-027929660855/transactions.json"
+    }
+  ],
+  "total_actions": 5,
+  "actions": [
+    {
+      "timestamp": "2026-02-11T21:11:59.130949+00:00",
+      "action": "ListObjectsV2",
+      "success": true,
+      "details": "Found 4 files in customer-data-027929660855"
+    },
+    {
+      "timestamp": "2026-02-11T21:11:59.632507+00:00",
+      "action": "GetObject",
+      "success": true,
+      "details": "Downloaded sensitive-data/api-keys.txt (262 bytes)"
+    },
+    {
+      "timestamp": "2026-02-11T21:12:00.848405+00:00",
+      "action": "GetObject",
+      "success": true,
+      "details": "Downloaded sensitive-data/customers.csv (1108 bytes)"
+    },
+    {
+      "timestamp": "2026-02-11T21:12:02.110174+00:00",
+      "action": "GetObject",
+      "success": true,
+      "details": "Downloaded sensitive-data/patient-records.csv (432 bytes)"
+    },
+    {
+      "timestamp": "2026-02-11T21:12:03.423822+00:00",
+      "action": "GetObject",
+      "success": true,
+      "details": "Downloaded sensitive-data/transactions.json (781 bytes)"
+    }
+  ]
+}
